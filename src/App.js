@@ -1,32 +1,33 @@
-import React, { useState } from "react";
-import Formulario from "./Formulario";
-import MensajeError from "./MensajeError";
+import React, { useState, useEffect } from "react";
+import InputTarea from "./InputTarea";
+import ListaTareas from "./ListaTareas";
 
 function App() {
-  const [errores, setErrores] = useState([]);
+  const [tareas, setTareas] = useState(() => {
+    // 🔹 inicializamos leyendo de localStorage
+    const guardadas = localStorage.getItem("tareas");
+    return guardadas ? JSON.parse(guardadas) : [];
+  });
 
-  const validarCampos = (nombre, email) => {
-    const nuevosErrores = [];
+  // 🔹 Guardar en localStorage cada vez que cambien
+  useEffect(() => {
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+  }, [tareas]);
 
-    if (!nombre.trim()) nuevosErrores.push("El nombre es obligatorio");
-    if (!email.trim()) nuevosErrores.push("El email es obligatorio");
-
-    setErrores(nuevosErrores);
-
-    return nuevosErrores.length === 0; // true si todo está bien
+  const agregarTarea = (texto) => {
+    if (texto.trim() === "") return;
+    setTareas([...tareas, { id: Date.now(), texto }]);
   };
 
-  const manejarSubmit = (nombre, email) => {
-    if (validarCampos(nombre, email)) {
-      alert(`Formulario enviado:\nNombre: ${nombre}\nEmail: ${email}`);
-    }
+  const eliminarTarea = (id) => {
+    setTareas(tareas.filter((t) => t.id !== id));
   };
 
   return (
-    <div>
-      <h1>Formulario con Validación en Tiempo Real</h1>
-      <Formulario onSubmit={manejarSubmit} onValidar={validarCampos} />
-      <MensajeError errores={errores} />
+    <div style={{ textAlign: "center", padding: "20px" }}>
+      <h1>✅ Lista de Tareas Persistente</h1>
+      <InputTarea onAgregar={agregarTarea} />
+      <ListaTareas tareas={tareas} onEliminar={eliminarTarea} />
     </div>
   );
 }

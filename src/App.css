@@ -1,51 +1,238 @@
-.texto-container {
-  text-align: center;
-  margin-top: 50px;
-  font-family: Arial, sans-serif;
+/* === Layout general y temas === */
+:root {
+  --bg: #eceff4;
+  --fg: #111;
+  --panel: #ffffff;
+  --muted: #6b7280;
 }
 
-input {
-  padding: 10px;
-  font-size: 1rem;
-  border: 2px solid #457b9d;
-  border-radius: 8px;
-  outline: none;
-  width: 250px;
-  margin-right: 10px;
+.dark:root,
+.dark {
+  --bg: #0f1115;
+  --fg: #f1f5f9;
+  --panel: #111316;
+  --muted: #a3aab6;
 }
 
-input:focus {
-  border-color: #1d3557;
+* {
+  box-sizing: border-box;
 }
 
-input:disabled {
-  background: #f1f1f1;
-  border-color: #ccc;
-  cursor: not-allowed;
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
 }
 
-button {
-  padding: 10px 15px;
-  font-size: 1rem;
-  background: #e63946;
+.calc-stage {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  transition: background .3s ease, color .3s ease;
+}
+
+/* Disposición responsive: calculadora + historial */
+.calc-layout {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 1000px;
+  padding: 8px;
+}
+
+@media (min-width: 880px) {
+  .calc-layout {
+    grid-template-columns: 360px 1fr;
+    align-items: start;
+  }
+}
+
+/* Dispositivo calculadora */
+.calc-device {
+  background: #111;
+  border-radius: 28px;
+  padding: 18px 16px 22px;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  color: #fff;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .05);
+}
+
+.calc-notch {
+  width: 140px;
+  height: 22px;
+  background: #000;
+  border-bottom-left-radius: 14px;
+  border-bottom-right-radius: 14px;
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Toggle tema */
+.theme-toggle {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+}
+
+.theme-toggle button {
+  background: #2a2a2a;
   color: #fff;
   border: none;
-  border-radius: 8px;
+  padding: 8px 12px;
+  border-radius: 10px;
   cursor: pointer;
-  transition: background 0.3s;
 }
 
-button:hover {
-  background: #c91c2b;
-}
-
-p {
-  margin-top: 20px;
-  font-size: 1.2rem;
-}
-
-.aviso {
-  color: #e63946;
-  font-weight: bold;
+/* Pantalla */
+.pantalla {
   margin-top: 10px;
+  background: #111;
+  border-radius: 16px;
+  padding: 12px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: end;
+}
+
+.expresion {
+  color: #9aa3ad;
+  font-size: 20px;
+  min-height: 24px;
+  word-break: break-word;
+}
+
+.resultado {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: 6px;
+  word-break: break-word;
+}
+
+/* Teclado */
+.teclado {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Teclas */
+.key {
+  height: 62px;
+  border-radius: 50%;
+  border: none;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .25);
+  transition: transform .06s ease, filter .2s ease, background .2s ease;
+}
+
+.key:hover {
+  filter: brightness(1.1);
+}
+
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .3);
+}
+
+.util {
+  background: #a5a5a5;
+  color: #111;
+}
+
+.op {
+  background: #ff9f0a;
+  color: #111;
+  font-weight: 700;
+}
+
+.eq {
+  background: #34c759;
+  color: #111;
+  font-weight: 800;
+}
+
+/* 0 doble ancho */
+.zero {
+  grid-column: span 2;
+  border-radius: 32px;
+  text-align: left;
+  padding-left: 22px;
+  height: 62px;
+}
+
+/* Historial */
+.historial {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+  min-height: 200px;
+}
+
+.historial-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.clear-hist {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.historial ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.historial li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 10px;
+  padding: 10px 8px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.historial li:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+.dark .historial li:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.h-expr {
+  color: var(--muted);
+}
+
+.h-res {
+  font-weight: 700;
+}
+
+.vacio {
+  color: var(--muted);
 }
